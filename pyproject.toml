@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sp-export"
+version = "1.0.0"
+description = "Super Productivity 数据导出工具 — 按时间范围筛选任务并导出为 Markdown"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+
+[project.scripts]
+sp-export = "sp_export.main:main"
+
+[tool.setuptools.packages.find]
+include = ["sp_export*"]
