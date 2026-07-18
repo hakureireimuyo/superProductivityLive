@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--range", "-r",
         choices=["today", "yesterday", "week", "month", "year"],
-        default="today",
+        default=None,
         help="预设时间范围，默认 today。与 --start/--end 互斥。",
     )
     parser.add_argument(
@@ -187,19 +187,16 @@ def main(argv: list[str] | None = None) -> None:
             print("错误: --range 与 --start/--end 不能同时使用。", file=sys.stderr)
             sys.exit(1)
 
-        if args.range:
-            range_name = args.range
-            start_ms, end_ms = get_time_range(range_name)
-        elif args.start and args.end:
+        if args.start and args.end:
             range_name = "custom"
             start_ms, end_ms = get_time_range("custom", start_str=args.start, end_str=args.end)
+        elif args.range:
+            range_name = args.range
+            start_ms, end_ms = get_time_range(range_name)
         else:
-            print(
-                "错误: 必须指定 --range (today|yesterday|week|month) "
-                "或同时指定 --start 和 --end。",
-                file=sys.stderr,
-            )
-            sys.exit(1)
+            # 都没指定 → 默认 today
+            range_name = "today"
+            start_ms, end_ms = get_time_range("today")
 
     # ---- 3. 筛选 / 计算 ----
     if args.type == "queue":
